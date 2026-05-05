@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfólio — Desenvolvedor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f9f8f6;
+      --bg-card: #ffffff;
+      --bg-muted: #f2f0ec;
+      --text: #1a1a18;
+      --text-muted: #888780;
+      --text-light: #b4b2a9;
+      --border: rgba(2, 2, 2, 0.1);
+      --border-strong: rgba(26,26,24,.18);
+      --accent: #1a1a18;
+      --green: #1D9E75;
+      --serif: 'DM Serif Display', Georgia, serif;
+      --mono: 'DM Mono', 'Courier New', monospace;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --max: 760px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #210722;
+        --bg-card: #030303;
+        --bg-muted: #1f1f1d;
+        --text: #f0ede8;
+        --text-muted: #888780;
+        --text-light: #5f5e5a;
+        --border: rgba(240,237,232,.08);
+        --border-strong: rgba(240,237,232,.15);
+        --accent: #f0ede8;
+        --green: #5DCAA5;
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Navigation ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2rem;
+      background: var(--bg);
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 400;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── Layout ── */
+    main {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 5rem 0;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    section:last-child { border-bottom: none; }
+
+    .label {
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    /* ── Hero ── */
+    #hero { padding-top: 8rem; }
+
+    .hero-name {
+      font-family: var(--serif);
+      font-size: clamp(48px, 8vw, 72px);
+      line-height: 1.02;
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+      letter-spacing: -.01em;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    .hero-bio {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.85;
+      max-width: 480px;
+      margin-bottom: 2rem;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--green);
+    }
+
+    .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .4; }
+    }
+
+    /* ── Section headers ── */
+    .sec-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 2.5rem;
+    }
+
+    .sec-title {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 400;
+    }
+
+    .sec-count {
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    /* ── Projects ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+
+    .proj-card {
+      background: var(--bg-card);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      transition: border-color .2s, transform .2s;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .proj-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .proj-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .proj-num { font-size: 11px; color: var(--text-light); }
+
+    .proj-arrow {
+      font-size: 16px;
+      color: var(--text-light);
+      transition: transform .2s, color .2s;
+    }
+
+    .proj-card:hover .proj-arrow {
+      transform: translate(3px, -3px);
+      color: var(--text);
+    }
+
+    .proj-title {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 400;
+    }
+
+    .proj-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.75;
+      flex: 1;
+    }
+
+    .proj-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 20px;
+      border: 0.5px solid var(--border-strong);
+      color: var(--text-muted);
+    }
+
+    /* ── Skills ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .skills-grid { grid-template-columns: 1fr; }
+    }
+
+    .skill-group {
+      background: var(--bg-muted);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+    }
+
+    .skill-cat {
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .skill-row {
+      margin-bottom: .75rem;
+    }
+
+    .skill-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .skill-pct { color: var(--text-light); }
+
+    .skill-bar-bg {
+      height: 2px;
+      background: var(--border-strong);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .skill-bar {
+      height: 100%;
+      background: var(--text);
+      border-radius: 2px;
+      width: 0;
+      transition: width 1.2s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ── Experience ── */
+    .timeline { display: flex; flex-direction: column; }
+
+    .t-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 2rem;
+      padding: 1.5rem 0;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .t-item:last-child { border-bottom: none; }
+
+    .t-date { font-size: 12px; color: var(--text-muted); padding-top: 2px; }
+
+    .t-body {}
+
+    .t-role { font-size: 15px; margin-bottom: 3px; }
+
+    .t-company { font-size: 13px; color: var(--text-muted); margin-bottom: .5rem; }
+
+    .t-desc { font-size: 13px; color: var(--text-muted); line-height: 1.75; }
+
+    @media (max-width: 560px) {
+      .t-item { grid-template-columns: 1fr; gap: .25rem; }
+    }
+
+    /* ── About ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 240px;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    @media (max-width: 620px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+
+    .about-text p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.9;
+      margin-bottom: 1rem;
+    }
+
+    .about-text p:last-child { margin-bottom: 0; }
+
+    .about-facts { display: flex; flex-direction: column; gap: 1rem; }
+
+    .fact {
+      padding: 1rem 1.25rem;
+      background: var(--bg-muted);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .fact-label { font-size: 11px; color: var(--text-light); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 3px; }
+    .fact-value { font-size: 13px; }
+
+    /* ── Contact ── */
+    .contact-intro {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 420px;
+      line-height: 1.85;
+      margin-bottom: 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-family: var(--mono);
+      color: var(--text);
+      text-decoration: none;
+      padding: .6rem 1.25rem;
+      border: 0.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      transition: background .15s, border-color .15s;
+    }
+
+    .contact-link:hover {
+      background: var(--bg-card);
+      border-color: var(--border-strong);
+    }
+
+    /* ── Footer ── */
+    footer {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-light);
+      border-top: 0.5px solid var(--border);
+    }
+
+    /* ── Fade-in animation ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#hero" class="nav-logo">KT.</a>
+    <ul class="nav-links">
+      <li><a href="#projects">Projetos</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experiência</a></li>
+      <li><a href="#about">Sobre</a></li>
+      <li><a href="#contact">Contato</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- Hero -->
+    <section id="hero">
+      <span class="label">desenvolvedora de software</span>
+      <h1 class="hero-name">
+        Kelly Teixeira<br>
+        <em>Back end Dev</em>
+      </h1>
+      <p class="hero-bio">
+        Construo interfaces e sistemas que unem performance com experiência. Apaixonado por código limpo, boas abstrações e soluções que escalam.
+      </p>
+      <div class="status">
+        <div class="dot"></div>
+        Disponível para oportunidades
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="sec-header reveal">
+        <h2 class="sec-title">Projetos</h2>
+        <span class="sec-count">04 trabalhos</span>
+      </div>
+      <div class="projects-grid">
+        <a href="#" class="proj-card reveal">
+          <div class="proj-header">
+            <span class="proj-num">01</span>
+            <span class="proj-arrow">↗</span>
+          </div>
+          <div class="proj-title">Plataforma SaaS</div>
+          <div class="proj-desc">Aplicação web completa com autenticação, dashboard em tempo real e integração com APIs externas para gestão de dados.</div>
+          <div class="proj-tags">
+            <span class="pill">React</span>
+            <span class="pill">Node.js</span>
+            <span class="pill">PostgreSQL</span>
+          </div>
+        </a>
+        <a href="#" class="proj-card reveal" style="transition-delay:.08s">
+          <div class="proj-header">
+            <span class="proj-num">02</span>
+            <span class="proj-arrow">↗</span>
+          </div>
+          <div class="proj-title">API REST</div>
+          <div class="proj-desc">Serviço backend escalável com documentação OpenAPI, testes automatizados e deploy em containers Docker.</div>
+          <div class="proj-tags">
+            <span class="pill">Express</span>
+            <span class="pill">Docker</span>
+            <span class="pill">Jest</span>
+          </div>
+        </a>
+        <a href="#" class="proj-card reveal" style="transition-delay:.16s">
+          <div class="proj-header">
+            <span class="proj-num">03</span>
+            <span class="proj-arrow">↗</span>
+          </div>
+          <div class="proj-title">App Mobile</div>
+          <div class="proj-desc">Aplicativo cross-platform com sincronização offline, notificações push e design system próprio desenvolvido do zero.</div>
+          <div class="proj-tags">
+            <span class="pill">React Native</span>
+            <span class="pill">Expo</span>
+            <span class="pill">SQLite</span>
+          </div>
+        </a>
+        <a href="#" class="proj-card reveal" style="transition-delay:.24s">
+          <div class="proj-header">
+            <span class="proj-num">04</span>
+            <span class="proj-arrow">↗</span>
+          </div>
+          <div class="proj-title">CLI Tool</div>
+          <div class="proj-desc">Ferramenta de linha de comando para automação de workflows de desenvolvimento, build e deploy contínuo.</div>
+          <div class="proj-tags">
+            <span class="pill">TypeScript</span>
+            <span class="pill">Shell</span>
+            <span class="pill">GitHub Actions</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="sec-header reveal">
+        <h2 class="sec-title">Habilidades</h2>
+      </div>
+      <div class="skills-grid reveal">
+        <div class="skill-group">
+          <div class="skill-cat">Frontend</div>
+          <div class="skill-row">
+            <div class="skill-info"><span>React</span><span class="skill-pct">90%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar" data-w="90"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-info"><span>TypeScript</span><span class="skill-pct">85%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar" data-w="85"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-info"><span>CSS / Tailwind</span><span class="skill-pct">90%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar" data-w="80"></div></div>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-cat">Backend</div>
+          <div class="skill-row">
+            <div class="skill-info"><span>Node.js</span><span class="skill-pct">88%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar" data-w="88"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-info"><span>Python</span><span class="skill-pct">70%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar" data-w="70"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-info"><span>SQL</span><span class="skill-pct">75%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar" data-w="75"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-info"><span>Java</span><span class="skill-pct">90%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar" data-w="75"></div></div>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-cat">Infra / DevOps</div>
+          <div class="skill-row">
+            <div class="skill-info"><span>Docker</span><span class="skill-pct">78%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar" data-w="78"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-info"><span>AWS</span><span class="skill-pct">65%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar" data-w="65"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-info"><span>Git / CI-CD</span><span class="skill-pct">92%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar" data-w="92"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-info"><span>Linux</span><span class="skill-pct">92%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar" data-w="92"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <div class="sec-header reveal">
+        <h2 class="sec-title">Experiência</h2>
+      </div>
+      <div class="timeline">
+        <div class="t-item reveal">
+          <div class="t-date">2023 — presente</div>
+          <div class="t-body">
+            <div class="t-role">Desenvolvedor Sênior</div>
+            <div class="t-company">Empresa Atual · Full-time</div>
+            <div class="t-desc">Liderança técnica de squad, arquitetura de microsserviços, code reviews e mentoria de desenvolvedores júnior.</div>
+          </div>
+        </div>
+        <div class="t-item reveal">
+          <div class="t-date">2021 — 2023</div>
+          <div class="t-body">
+            <div class="t-role">Desenvolvedor Pleno</div>
+            <div class="t-company">Empresa Anterior · Full-time</div>
+            <div class="t-desc">Desenvolvimento de features em produto SaaS B2B, integração de APIs externas e otimização de performance.</div>
+          </div>
+        </div>
+        <div class="t-item reveal">
+          <div class="t-date">2019 — 2021</div>
+          <div class="t-body">
+            <div class="t-role">Desenvolvedor Júnior</div>
+            <div class="t-company">Primeira Empresa · Full-time</div>
+            <div class="t-desc">Desenvolvimento front-end com React, manutenção de aplicações legadas e colaboração em equipes ágeis.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="sec-header reveal">
+        <h2 class="sec-title">Sobre</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>Sou desenvolvedora back end com mais de 5 anos de experiência construindo produtos digitais, do MVP ao escalonamento em produção. Trabalho bem tanto em equipe quanto de forma independente.</p>
+          <p>Tenho um interesse especial por performance de sistemas, DX (developer experience) e boas práticas de engenharia. Gosto de projetos que têm impacto real nas pessoas.</p>
+          <p>Fora do trabalho, contribuo para projetos open source, escrevo sobre tech e busco constantemente aprender novas ferramentas e abordagens.</p>
+        </div>
+        <div class="about-facts reveal" style="transition-delay:.1s">
+          <div class="fact">
+            <div class="fact-label">Localização</div>
+            <div class="fact-value">São Paulo, BR</div>
+          </div>
+          <div class="fact">
+            <div class="fact-label">Formação</div>
+            <div class="fact-value">Análise e desenvolvimento de Sistemas</div>
+          </div>
+          <div class="fact">
+            <div class="fact-label">Modalidade</div>
+            <div class="fact-value">Remoto / Híbrido</div>
+          </div>
+          <div class="fact">
+            <div class="fact-label">Idiomas</div>
+            <div class="fact-value">Português · Inglês · Espanhol </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="sec-header reveal">
+        <h2 class="sec-title">Contato</h2>
+      </div>
+      <p class="contact-intro reveal">Aberto a conversas sobre novos projetos, oportunidades ou só um papo sobre tecnologia. Me manda uma mensagem!</p>
+      <div class="contact-links reveal">
+        <a href="mailto:email@exemplo.com" class="contact-link">✉ kellyckaroline@gmail.com</a>
+        <a href="https://www.linkedin.com/in/kellycarolinee/" class="contact-link" target="_blank">in/ LinkedIn</a>
+        <a href="https://github.com/Kell22-mkt" class="contact-link" target="_blank">gh/ GitHub</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>© 2026 Kelly Teixeira</span>
+    <span>Feito com cuidado</span>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Hero immediate reveal
+    document.querySelectorAll('#hero .reveal, #hero h1, #hero p, #hero .status').forEach(el => {
+      el.classList.add('visible');
+    });
+
+    // Skill bars animate when visible
+    const skillObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.querySelectorAll('.skill-bar').forEach(bar => {
+            bar.style.width = bar.dataset.w + '%';
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.skills-grid').forEach(el => skillObserver.observe(el));
+  </script>
+
+</body>
+</html>
